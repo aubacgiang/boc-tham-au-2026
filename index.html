@@ -77,6 +77,8 @@ hr{border:0;border-top:1px dashed var(--line);margin:20px 0}
 .big.rolling,.vname.rolling{opacity:.85;filter:blur(.4px)}
 .vname{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.3vw,34px);overflow-wrap:anywhere;min-height:1.2em}
 .empty{opacity:.45}
+button.pick{background:linear-gradient(140deg,var(--orange-2),var(--orange-deep));font-family:var(--display);font-weight:800;padding:11px 20px;box-shadow:0 6px 16px -8px rgba(201,78,28,.8)}button.pick:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(140deg,var(--orange),var(--orange-deep))}
+button.pick:not(:disabled){animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(242,138,75,.25),0 6px 16px -8px rgba(201,78,28,.8)}}
 .redo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45);font-size:14px;padding:8px 14px;backdrop-filter:blur(4px)}
 button.ghost:hover:not(:disabled){background:rgba(255,255,255,.24)}
@@ -91,7 +93,7 @@ td,th{text-align:left;padding:10px 12px;border-bottom:1px solid #f3e9df}
 th{background:#fdf4ec;position:sticky;top:0;font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 tbody tr:nth-child(even){background:#fffbf8}
 tbody tr.current td{background:var(--peach)}
-td:first-child,td:nth-child(3){font-family:var(--display);font-weight:800;color:var(--orange);font-size:16px;font-variant-numeric:tabular-nums}
+td:first-child,td:nth-child(4){font-family:var(--display);font-weight:800;color:var(--orange);font-size:16px;font-variant-numeric:tabular-nums}
 .st{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:#f1ebe5;color:var(--muted)}
 .st.ok{background:#fde4d4;color:var(--orange-deep)}.st.wait{background:#fff4d9;color:#9a6a00}
 .note{font-size:13px;color:var(--muted);margin:8px 0}
@@ -111,10 +113,10 @@ td:first-child,td:nth-child(3){font-family:var(--display);font-weight:800;color:
 @media print{header img,.date,.wave,.bar,.layout,.note,.modal,#fx{display:none!important}body::before{display:none}.scroll{max-height:none;overflow:visible;border:0}body{background:#fff}.panel{box-shadow:none;border:0}}
 </style></head><body><main>
 <header><img src="logo-au.png" alt="Logo A&U"><div class="title"><div class="eyebrow">Hệ thống Trung tâm Ngoại ngữ A&U</div><h1>English Voice Challenge <em>2026</em></h1><div class="sub"><span class="pill">The Grand Finale</span><span>Bốc thăm công khai</span></div><div class="wave" aria-hidden="true"><i style="height:6px"></i><i style="height:12px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:15px"></i><i style="height:6px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:14px"></i><i style="height:8px"></i><i style="height:16px"></i><i style="height:6px"></i></div><div class="meta"><b>Speak up, shine bright!</b> Sẵn sàng tỏa sáng, tự tin khẳng định bản thân!</div></div><div class="date"><div class="d">05</div><div class="m">Tháng 12<br>2026</div></div></header>
-<div class="bar"><label for="student">Thí sinh</label><select id="student"></select><span class="badge" id="progress"></span><button id="next" class="dark">Thí sinh tiếp theo</button><button id="full" class="light">Toàn màn hình</button></div>
+<div class="bar"><label for="student">Thí sinh</label><select id="student"></select><span class="badge" id="progress"></span><button id="pick" class="pick">Bốc ngẫu nhiên thí sinh</button><button id="full" class="light">Toàn màn hình</button><button id="reset" class="light">Bốc lại từ đầu</button></div>
 <div class="layout"><section class="panel"><div class="step"><span class="n">1</span><div><h3>Bốc thăm thứ tự dự thi</h3><small>Performance order</small></div></div><div id="orderHint" class="stats"></div><div id="orders" class="tiles"></div><hr><div class="step"><span class="n">2</span><div><h3>Bốc thăm video dự thi</h3><small>Performance video</small></div></div><div id="registered" class="chips"></div><div id="videoHint" class="stats"></div><div id="videos" class="tiles videos"></div></section>
-<section class="panel result" aria-live="polite"><div class="kicker">Thí sinh</div><div class="name" id="resultName"></div><div class="kicker" style="margin-top:18px">Thứ tự dự thi</div><div class="big" id="resultOrder"></div><div class="kicker" style="margin-top:14px" id="videoLabel">Video dự thi</div><div class="vname" id="resultVideo"></div><div class="redo"><button id="redoVideo" class="ghost">↺ Bốc lại video</button><button id="redoAll" class="ghost">↺ Bốc lại từ đầu</button></div></section></div>
-<section class="panel list"><div class="bar" style="margin:0 0 12px"><h3>Danh sách kết quả</h3><button id="export">Xuất Excel (CSV)</button><button id="print" class="light">In kết quả</button><button id="reset" class="light">Bắt đầu lại</button></div><div class="scroll"><table><thead><tr><th>Thứ tự</th><th>Họ và tên</th><th>Số video</th><th>Tên video</th><th>Trạng thái</th></tr></thead><tbody id="rows"></tbody></table></div></section><p class="note" id="status"></p><p class="note">Số thứ tự và vị trí các ô video được xáo trộn ngẫu nhiên trước khi mở ô. Mỗi thí sinh bốc một lần cho mỗi phần, có thể bốc lại khi cần và số lần bốc lại được ghi vào kết quả. Nên dùng một máy, một tab trình duyệt và xuất kết quả thường xuyên.</p></main>
+<section class="panel result" aria-live="polite"><div class="kicker">Thí sinh</div><div class="name" id="resultName"></div><div class="kicker" style="margin-top:18px">Thứ tự dự thi</div><div class="big" id="resultOrder"></div><div class="kicker" style="margin-top:14px" id="videoLabel">Video dự thi</div><div class="vname" id="resultVideo"></div><div class="redo"><button id="redoVideo" class="ghost">↺ Bốc lại video</button><button id="redoOrder" class="ghost">↺ Bốc lại cho thí sinh này</button></div></section></div>
+<section class="panel list"><div class="bar" style="margin:0 0 12px"><h3>Danh sách kết quả</h3><button id="export">Xuất Excel (CSV)</button><button id="print" class="light">In kết quả</button></div><div class="scroll"><table><thead><tr><th>Thứ tự</th><th>Họ và tên</th><th>Lượt bốc</th><th>Số video</th><th>Tên video</th><th>Trạng thái</th></tr></thead><tbody id="rows"></tbody></table></div></section><p class="note" id="status"></p><p class="note">Số thứ tự và vị trí các ô video được xáo trộn ngẫu nhiên trước khi mở ô. Người bốc được chọn ngẫu nhiên trong số các thí sinh chưa bốc. Mỗi thí sinh bốc một lần cho mỗi phần, có thể bốc lại khi cần và số lần bốc lại được ghi vào kết quả. Nên dùng một máy, một tab trình duyệt và xuất kết quả thường xuyên.</p></main>
 <div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><p id="mText"></p><input id="mInput" autocomplete="off" hidden><div class="actions"><button class="light" id="mCancel">Hủy</button><button id="mOk"></button></div></div></div>
 <canvas id="fx"></canvas>
 <script>
@@ -125,15 +127,17 @@ const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 const ROLL=new URLSearchParams(location.search).has('fast')||matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600;
 function randomInt(n){const max=4294967296-4294967296%n;let a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%n}
 function shuffle(n){const a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function fresh(){return {order:shuffle(roster.length),video:Object.fromEntries(roster.map(s=>[s.id,shuffle(s.videos.length)])),draws:{},redo:{},selected:1}}
+function fresh(){return {order:shuffle(roster.length),video:Object.fromEntries(roster.map(s=>[s.id,shuffle(s.videos.length)])),draws:{},redo:{},turns:[],selected:null}}
 // Reject saved state that no longer matches the roster (e.g. a student's video count changed)
 function valid(x){return !!x&&Array.isArray(x.order)&&x.order.length===roster.length&&!!x.video&&roster.every(s=>Array.isArray(x.video[s.id])&&x.video[s.id].length===s.videos.length)&&!!x.draws&&typeof x.draws==='object'}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x)){x.redo=x.redo||{};return x}}catch(e){}return fresh()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x)){x.redo=x.redo||{};x.turns=x.turns||[];return x}}catch(e){}return fresh()}
 let state=load(),busy=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('status').textContent='Kết quả đã được lưu trên trình duyệt này. Hãy xuất CSV để lưu bản sao.'}catch(e){$('status').textContent='CẢNH BÁO: Không lưu được trên trình duyệt. Hãy xuất CSV ngay và không đóng trang.'}}
-function current(){return roster.find(s=>s.id===Number(state.selected))||roster[0]}
-function draw(s){return state.draws[s.id]||{}}
+function current(){return roster.find(s=>s.id===Number(state.selected))||null}
+function draw(s){return (s&&state.draws[s.id])||{}}
 function done(s){return draw(s).videoSlot!==undefined}
+function midway(s){const d=draw(s);return d.orderSlot!==undefined&&d.videoSlot===undefined}
+function undrawn(){return roster.filter(s=>draw(s).orderSlot===undefined)}
 function tile(text,label,disabled,cls,fn){const b=document.createElement('button');b.className='tile '+cls;b.textContent=text;b.setAttribute('aria-label',label);b.disabled=disabled;b.onclick=fn;return b}
 function setBusy(v){busy=v;document.body.classList.toggle('busy',v)}
 
@@ -144,7 +148,9 @@ function ask(title,text,okText,word){return new Promise(res=>{
   inp.oninput=()=>{ok.disabled=inp.value.trim().toUpperCase()!==word};
   let closed=false;
   const finish=v=>{if(closed)return;closed=true;m.hidden=true;document.removeEventListener('keydown',key);res(v)};
-  const key=e=>{if(e.key==='Escape')finish(false);else if(e.key==='Enter'&&!ok.disabled){e.preventDefault();finish(true)}};
+  // Enter on a focused button just clicks that button; only the text box needs its own Enter handling
+  const key=e=>{if(e.key==='Escape')finish(false)};
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!ok.disabled){e.preventDefault();finish(true)}};
   document.addEventListener('keydown',key);
   ok.onclick=()=>finish(true);$('mCancel').onclick=()=>finish(false);m.onclick=e=>{if(e.target===m)finish(false)};
   m.hidden=false;(word?inp:$('mCancel')).focus();
@@ -162,54 +168,62 @@ function confetti(count){if(!ROLL)return;const c=$('fx'),g=c.getContext('2d'),dp
     for(const p of ps){p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,1-life);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));g.restore()}
     if(life<1)requestAnimationFrame(frame);else g.clearRect(0,0,innerWidth,innerHeight)})(t0)}
 
-async function pickOrder(i){const s=current();if(busy||draw(s).orderSlot!==undefined||Object.values(state.draws).some(a=>a.orderSlot===i))return;
+async function pickStudent(){const cur=current();if(busy||(cur&&midway(cur)))return;const pool=undrawn();if(!pool.length)return;
+  const s=pool[randomInt(pool.length)];state.selected=s.id;save();
+  if(ROLL){setBusy(true);render();await roll($('resultName'),pool.map(x=>x.name),s.name);setBusy(false)}
+  render();flash()}
+async function pickOrder(i){const s=current();if(!s||busy||draw(s).orderSlot!==undefined||Object.values(state.draws).some(a=>a.orderSlot===i))return;
   const owned=new Set(Object.values(state.draws).map(d=>d.orderSlot)),pool=state.order.filter((_,k)=>!owned.has(k)).map(pad);
-  state.draws[s.id]={orderSlot:i};save();
+  state.draws[s.id]={orderSlot:i};if(!state.turns.includes(s.id))state.turns.push(s.id);save();
   if(ROLL){setBusy(true);render();const t=$('orders').children[i];t.textContent='?';t.className='tile picking';await roll($('resultOrder'),pool,pad(state.order[i]));setBusy(false)}
   render();$('orders').children[i].classList.add('reveal');flash();confetti(70)}
-async function pickVideo(i){const s=current(),d=draw(s);if(busy||d.orderSlot===undefined||d.videoSlot!==undefined)return;
+async function pickVideo(i){const s=current(),d=draw(s);if(!s||busy||d.orderSlot===undefined||d.videoSlot!==undefined)return;
   d.videoSlot=i;save();
   if(ROLL){setBusy(true);render();const t=$('videos').children[i];t.textContent='?';t.className='tile picking';$('videoLabel').textContent='Video dự thi';await roll($('resultVideo'),s.videos,s.videos[state.video[s.id][i]-1]);setBusy(false)}
   render();$('videos').children[i].classList.add('reveal');flash();confetti(160)}
 // Re-hide the numbers behind every tile nobody owns, so a redraw can't target a number already seen
 function reshuffleFreeOrders(){const owned=new Set(Object.values(state.draws).map(d=>d.orderSlot));const free=state.order.map((_,i)=>i).filter(i=>!owned.has(i));const nums=free.map(i=>state.order[i]),p=shuffle(nums.length);free.forEach((slot,k)=>{state.order[slot]=nums[p[k]-1]})}
 function bump(s){state.redo[s.id]=(state.redo[s.id]||0)+1}
-async function redoVideo(){const s=current(),d=draw(s);if(busy||d.videoSlot===undefined)return;
+async function redoVideo(){const s=current(),d=draw(s);if(!s||busy||d.videoSlot===undefined)return;
   if(!await ask('Bốc lại video?',`Kết quả video "${s.videos[state.video[s.id][d.videoSlot]-1]}" của ${s.name} sẽ bị hủy. Thứ tự dự thi được giữ nguyên, các ô video được xáo trộn lại.`,'Bốc lại video'))return;
   delete d.videoSlot;state.video[s.id]=shuffle(s.videos.length);bump(s);save();render()}
-async function redoAll(){const s=current(),d=draw(s);if(busy||d.orderSlot===undefined)return;
-  if(!await ask('Bốc lại từ đầu?',`Hủy cả thứ tự dự thi số ${pad(state.order[d.orderSlot])} và video của ${s.name}. Các ô số còn trống sẽ được xáo trộn lại.`,'Bốc lại từ đầu'))return;
+async function redoOrder(){const s=current(),d=draw(s);if(!s||busy||d.orderSlot===undefined)return;
+  if(!await ask(`Bốc lại cho ${s.name}?`,`Hủy thứ tự dự thi số ${pad(state.order[d.orderSlot])} và video của riêng ${s.name}, để thí sinh này bốc lại cả hai phần. Kết quả của các thí sinh khác giữ nguyên. Các ô số còn trống sẽ được xáo trộn lại.`,'Bốc lại cho thí sinh này'))return;
   delete state.draws[s.id];reshuffleFreeOrders();state.video[s.id]=shuffle(s.videos.length);bump(s);save();render()}
+async function resetAll(){if(busy)return;
+  if(!await ask('Bốc lại từ đầu cho tất cả?','Toàn bộ kết quả của 29 thí sinh sẽ bị xóa, các ô số và ô video được xáo trộn lại, sau đó bốc ngẫu nhiên lại thí sinh đầu tiên. Nếu cần giữ kết quả hiện tại, hãy bấm Xuất Excel (CSV) trước.','Xóa và bốc lại từ đầu','XOA'))return;
+  state=fresh();save();render();flash()}
 
-function render(){const s=current(),d=draw(s),all=Object.values(state.draws),complete=roster.filter(done).length,drawn=all.filter(x=>x.orderSlot!==undefined).length;
-  $('student').replaceChildren(...roster.map(x=>{let o=document.createElement('option');o.value=x.id;let a=draw(x);o.textContent=x.name+(a.videoSlot!==undefined?'  ✓':a.orderSlot!==undefined?' (đã bốc thứ tự)':'');return o}));
-  $('student').value=s.id;$('progress').textContent=`Hoàn thành ${complete}/${roster.length}`;
-  $('orderHint').textContent=d.orderSlot!==undefined?`${s.name} đã có thứ tự dự thi. Đã bốc ${drawn}/${roster.length} ô.`:`Đã bốc ${drawn}/${roster.length} ô. Mời chọn một ô bí mật.`;
-  $('orders').replaceChildren(...state.order.map((n,i)=>{const owner=roster.find(x=>draw(x).orderSlot===i);return tile(owner?pad(n):'?',owner?`Số ${n}, ${owner.name}`:`Ô bí mật ${i+1}`,!!owner||d.orderSlot!==undefined,owner?(owner.id===s.id?'used mine':'used'):'',()=>pickOrder(i))}));
-  $('registered').replaceChildren(...s.videos.map((v,i)=>{const c=document.createElement('span'),b=document.createElement('b');b.textContent=i+1;c.append(b,v);return c}));
-  $('videoHint').textContent=d.orderSlot===undefined?'Bốc thứ tự dự thi trước, sau đó mới mở được ô video.':d.videoSlot===undefined?'Mời chọn một ô bí mật.':'';
-  $('videos').replaceChildren(...state.video[s.id].map((n,i)=>tile(d.videoSlot===i?pad(n):'?',d.videoSlot===i?`Video số ${n}`:`Ô video ${i+1}`,d.orderSlot===undefined||d.videoSlot!==undefined,d.videoSlot===i?'used mine':'',()=>pickVideo(i))));
-  $('resultName').textContent=s.name;
+function render(){const s=current(),d=draw(s),all=Object.values(state.draws),complete=roster.filter(done).length,drawn=all.filter(x=>x.orderSlot!==undefined).length,pool=undrawn();
+  const opts=roster.map(x=>{let o=document.createElement('option');o.value=x.id;let a=draw(x);o.textContent=x.name+(a.videoSlot!==undefined?'  ✓':a.orderSlot!==undefined?' (đã bốc thứ tự)':'');return o});
+  if(!s){const o=document.createElement('option');o.value='';o.textContent='Chưa chọn thí sinh';o.disabled=true;opts.unshift(o)}
+  $('student').replaceChildren(...opts);$('student').value=s?s.id:'';$('progress').textContent=`Hoàn thành ${complete}/${roster.length}`;
+  const pick=$('pick');pick.disabled=!pool.length||(s&&midway(s));pick.textContent=!state.turns.length&&!s?'Bốc thí sinh đầu tiên':'Bốc ngẫu nhiên thí sinh';
+  pick.title=s&&midway(s)?`${s.name} cần bốc video trước`:!pool.length?'Tất cả thí sinh đã bốc':'';
+  $('orderHint').textContent=!s?'Bấm "Bốc thí sinh đầu tiên" để chọn ngẫu nhiên người bốc trước.':d.orderSlot!==undefined?`${s.name} đã có thứ tự dự thi. Đã bốc ${drawn}/${roster.length} ô.`:`Đã bốc ${drawn}/${roster.length} ô. Mời ${s.name} chọn một ô bí mật.`;
+  $('orders').replaceChildren(...state.order.map((n,i)=>{const owner=roster.find(x=>draw(x).orderSlot===i);return tile(owner?pad(n):'?',owner?`Số ${n}, ${owner.name}`:`Ô bí mật ${i+1}`,!s||!!owner||d.orderSlot!==undefined,owner?(s&&owner.id===s.id?'used mine':'used'):'',()=>pickOrder(i))}));
+  $('registered').replaceChildren(...(s?s.videos:[]).map((v,i)=>{const c=document.createElement('span'),b=document.createElement('b');b.textContent=i+1;c.append(b,v);return c}));
+  $('videoHint').textContent=!s?'':d.orderSlot===undefined?'Bốc thứ tự dự thi trước, sau đó mới mở được ô video.':d.videoSlot===undefined?'Mời chọn một ô bí mật.':'';
+  $('videos').replaceChildren(...(s?state.video[s.id]:[1,2,3]).map((n,i)=>tile(d.videoSlot===i?pad(n):'?',d.videoSlot===i?`Video số ${n}`:`Ô video ${i+1}`,!s||d.orderSlot===undefined||d.videoSlot!==undefined,d.videoSlot===i?'used mine':'',()=>pickVideo(i))));
+  const nm=$('resultName');nm.textContent=s?s.name:'?';nm.classList.toggle('empty',!s);
   const o=$('resultOrder');o.textContent=d.orderSlot===undefined?'?':pad(state.order[d.orderSlot]);o.classList.toggle('empty',d.orderSlot===undefined);
   const v=d.videoSlot===undefined?null:state.video[s.id][d.videoSlot];$('videoLabel').textContent=v?'Video số '+pad(v):'Video dự thi';
   const rv=$('resultVideo');rv.textContent=v?s.videos[v-1]:'?';rv.classList.toggle('empty',!v);
-  $('redoVideo').disabled=d.videoSlot===undefined;$('redoAll').disabled=d.orderSlot===undefined;
-  $('rows').replaceChildren(...sorted().map(x=>{const tr=document.createElement('tr'),r=record(x),st=status(x);if(x.id===s.id)tr.className='current';
-    r.slice(0,4).forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});const td=document.createElement('td'),sp=document.createElement('span');sp.className='st '+st.cls;sp.textContent=r[4];td.append(sp);tr.append(td);return tr}));
-  $('next').disabled=complete===roster.length}
+  $('redoVideo').disabled=d.videoSlot===undefined;$('redoOrder').disabled=d.orderSlot===undefined;
+  $('rows').replaceChildren(...sorted().map(x=>{const tr=document.createElement('tr'),r=record(x),st=status(x);if(s&&x.id===s.id)tr.className='current';
+    r.slice(0,5).forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});const td=document.createElement('td'),sp=document.createElement('span');sp.className='st '+st.cls;sp.textContent=r[5];td.append(sp);tr.append(td);return tr}))}
 function flash(){const el=$('resultOrder').parentElement;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 function sorted(){return [...roster].sort((a,b)=>(state.order[draw(a).orderSlot]||100)-(state.order[draw(b).orderSlot]||100)||a.id-b.id)}
 function status(s){const d=draw(s);return d.videoSlot!==undefined?{t:'Hoàn thành',cls:'ok'}:d.orderSlot!==undefined?{t:'Chờ bốc video',cls:'wait'}:{t:'Chưa bốc',cls:''}}
-function record(s){const d=draw(s),o=state.order[d.orderSlot],v=state.video[s.id][d.videoSlot],r=state.redo[s.id];return [o?pad(o):'',s.name,v?pad(v):'',v?s.videos[v-1]:'',status(s).t+(r?` (bốc lại ${r} lần)`:'')]}
+function record(s){const d=draw(s),o=state.order[d.orderSlot],v=state.video[s.id][d.videoSlot],r=state.redo[s.id],t=state.turns.indexOf(s.id)+1;return [o?pad(o):'',s.name,t?String(t):'',v?pad(v):'',v?s.videos[v-1]:'',status(s).t+(r?` (bốc lại ${r} lần)`:'')]}
 
-$('student').onchange=e=>{state.selected=Number(e.target.value);save();render()};
-$('next').onclick=()=>{const i=roster.indexOf(current());const x=[...roster.slice(i+1),...roster.slice(0,i+1)].find(s=>!done(s));if(x){state.selected=x.id;save();render()}};
+$('student').onchange=e=>{if(busy||!e.target.value)return;state.selected=Number(e.target.value);save();render()};
+$('pick').onclick=pickStudent;
 $('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{$('status').textContent='Trình duyệt không cho mở toàn màn hình. Hãy nhấn F11 (Windows) hoặc Ctrl+Cmd+F (Mac).'})};
 document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'});
 $('print').onclick=()=>window.print();
-$('export').onclick=()=>{const lines=[['Thứ tự dự thi','Họ và tên','Số video','Tên video','Trạng thái'],...sorted().map(record)];const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Ket_qua_boc_tham_AU_2026.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('redoVideo').onclick=redoVideo;$('redoAll').onclick=redoAll;
-$('reset').onclick=async()=>{if(busy)return;if(await ask('Xóa toàn bộ kết quả?','Kết quả của tất cả thí sinh sẽ bị xóa và các ô được xáo trộn lại. Hãy xuất CSV trước khi xóa.','Xóa và bắt đầu lại','XOA')){state=fresh();save();render()}};
+$('export').onclick=()=>{const lines=[['Thứ tự dự thi','Họ và tên','Lượt bốc','Số video','Tên video','Trạng thái'],...sorted().map(record)];const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Ket_qua_boc_tham_AU_2026.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('redoVideo').onclick=redoVideo;$('redoOrder').onclick=redoOrder;$('reset').onclick=resetAll;
 // Keep several open tabs of this page in sync instead of overwriting each other
 addEventListener('storage',e=>{if(e.key===KEY&&!busy){state=load();render()}});
 save();render();
