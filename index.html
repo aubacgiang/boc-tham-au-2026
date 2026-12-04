@@ -19,10 +19,10 @@ h1{font-weight:700;font-size:clamp(22px,2.1vw,30px);line-height:1.1;margin:2px 0
 h1 em{font-style:normal;color:var(--accent)}
 .date{text-align:right;font-size:13px;color:var(--muted);line-height:1.35}.date b{display:block;color:var(--ink);font-size:15px;font-weight:600}
 
-.hero{text-align:center;padding:44px 0 30px}
+.hero{text-align:center;padding:26px 0 20px}
 .hero .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px}
-.hero h2{margin:0;font-size:clamp(36px,4.4vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.hero p{margin:12px 0 0;font-size:clamp(17px,1.4vw,21px);color:var(--muted);font-weight:500}
+.hero h2{margin:0;font-size:clamp(30px,3.4vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.hero p{margin:8px 0 0;font-size:clamp(17px,1.4vw,21px);color:var(--muted);font-weight:500}
 
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
 label{font-weight:600;font-size:15px;color:var(--ink-2)}
@@ -35,6 +35,7 @@ button:focus-visible,select:focus-visible{outline:4px solid rgba(232,99,44,.35);
 button.pick,#export{background:var(--accent);color:#fff;font-weight:600}
 button.pick:hover:not(:disabled),#export:hover:not(:disabled){background:var(--accent-press)}
 button.light{background:var(--fill-2)}
+button.danger{color:#ff3b30}
 select{flex:1;min-width:240px;appearance:none;-webkit-appearance:none;padding:11px 40px 11px 16px;border-radius:12px;border:1px solid var(--hair);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer}
 .badge{color:var(--muted);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;padding:0 6px}
 .spacer{flex:1}
@@ -170,9 +171,10 @@ td:first-child{color:var(--accent)}
 .modal .box{background:rgba(255,255,255,.96);border-radius:18px;padding:26px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .3s}
 .modal h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.02em}
 .modal p{margin:0 0 18px;color:var(--ink-2);font-size:15px}
-.modal input{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--hair);border-radius:10px;margin-bottom:18px;background:var(--fill)}
+.modal input{width:100%;font:inherit;color:var(--ink);font-size:16px;padding:11px 13px;border:1px solid var(--hair);border-radius:10px;margin-bottom:18px;background:var(--fill)}
 .modal .actions{display:flex;gap:10px;justify-content:flex-end}
 .modal #mOk{background:var(--accent);color:#fff}
+.modal #mOk.destructive{background:#ff3b30}
 @keyframes fade{from{opacity:0}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 #flashfx{position:fixed;inset:0;pointer-events:none;z-index:19;background:#fff;opacity:0}
@@ -180,18 +182,21 @@ td:first-child{color:var(--accent)}
 @keyframes flashA{from{opacity:.6}to{opacity:0}}
 
 /* End-of-draw screen with the full performance order */
-#finale{position:fixed;inset:0;z-index:18;display:grid;place-items:center;padding:4vh 4vw;overflow:auto;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f5f5f7;animation:fade .6s}
+#finale{position:fixed;inset:0;z-index:18;display:flex;padding:3vh 3vw;overflow:auto;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f5f5f7;animation:fade .6s}
 #finale[hidden]{display:none}
-.fin{width:min(1500px,100%);text-align:center}
+.fin{width:min(1600px,100%);margin:auto;text-align:center}
 .fin .eyebrow{color:var(--accent);font-size:clamp(13px,1.1vw,17px)}
-.fin h2{margin:6px 0 4px;font-size:clamp(40px,6vw,92px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
-.fin>p{margin:0 0 4vh;color:#86868b;font-size:clamp(16px,1.6vw,24px);font-weight:500}
-#lineup{list-style:none;margin:0 0 4vh;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;text-align:left}
-#lineup li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.06);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.fin h2{margin:4px 0 2px;font-size:clamp(34px,4.6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.fin>p{margin:0 0 2.5vh;color:#86868b;font-size:clamp(16px,1.6vw,24px);font-weight:500}
+#lineup{list-style:none;margin:0 0 2.5vh;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;text-align:left}
+#lineup li{display:grid;grid-template-columns:2.2em 1fr;column-gap:10px;align-items:baseline;min-height:3.6em;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.06);animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 #lineup b{grid-row:span 2;font-size:clamp(22px,1.9vw,32px);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 #lineup span{font-weight:600;font-size:clamp(14px,1.15vw,19px)}
 #lineup em{font-style:normal;color:#86868b;font-size:clamp(12px,.95vw,15px)}
-#finClose{background:rgba(255,255,255,.14);color:#f5f5f7}#finClose:hover{background:rgba(255,255,255,.24)}
+#finClose{background:#ffd36b;color:#1d1d1f;font-weight:700;padding:12px 28px}#finClose:hover{background:#ffe08a}
+#lineup li.empty{background:rgba(255,255,255,.025)}#lineup li.empty span,#lineup li.empty em,#lineup li.empty b{color:#48484a}
+#lineup li.new{background:rgba(232,99,44,.22);box-shadow:inset 0 0 0 2px var(--accent);animation:rise .55s cubic-bezier(.2,.8,.2,1) both,glowNew 1.4s ease-in-out .8s 3}
+@keyframes glowNew{50%{box-shadow:inset 0 0 0 2px #ffd36b,0 0 30px rgba(255,190,80,.45)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 /* A&U Stage: dark theme for a dim hall and a projector */
@@ -206,6 +211,7 @@ td:first-child{color:var(--accent)}
 [data-theme=dark] tbody tr.current td{background:rgba(232,99,44,.14)}
 [data-theme=dark] .modal .box{background:rgba(28,28,30,.97)}
 
+@media(max-width:1200px){#lineup{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){#lineup{grid-template-columns:1fr}main{padding:0 16px 24px}header{margin:0 -16px;padding:10px 16px;grid-template-columns:auto 1fr}.date{display:none}.hero{padding:28px 0 20px}.tiles{grid-template-columns:repeat(6,1fr);gap:7px}.videos{grid-template-columns:repeat(5,1fr)}select{min-width:0;width:100%;flex-basis:100%}.panel{padding:20px}.spacer{display:none}.now{grid-template-columns:1fr;padding:18px}button.cta{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{header,.hero,.bar,.layout,.note,.modal,#fx,#flashfx,#finale,#ballot,.now{display:none!important}.scroll{max-height:none;overflow:visible}body{background:#fff}.panel{box-shadow:none;padding:0}
@@ -214,12 +220,12 @@ td:first-child{color:var(--accent)}
 <script>/* apply the theme before first paint */try{document.documentElement.dataset.theme=localStorage.getItem('au2026_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script></head><body><main>
 <header><img src="logo-au.png" alt="Logo A&U"><div><div class="eyebrow">Hệ thống Trung tâm Ngoại ngữ A&U</div><h1>English Voice Challenge <em>2026</em></h1></div><div class="date"><b>05.12.2026</b>The Grand Finale</div></header>
 <section class="hero"><div class="pill">The Grand Finale · Bốc thăm công khai</div><h2>Speak up, shine bright.</h2><p>Sẵn sàng tỏa sáng, tự tin khẳng định bản thân.</p></section>
-<div class="bar"><label for="student">Thí sinh</label><select id="student"></select><span class="badge" id="progress"></span><span class="spacer"></span><button id="theme" class="toggle" aria-pressed="true">Nền tối</button><button id="music" class="toggle" aria-pressed="false">Nhạc nền</button><button id="sound" class="toggle" aria-pressed="true">Âm thanh</button><button id="full" class="light">Toàn màn hình</button><button id="reset" class="light">Bốc lại từ đầu</button></div>
+<div class="bar"><label for="student">Thí sinh</label><select id="student"></select><span class="badge" id="progress"></span><span class="spacer"></span><button id="theme" class="toggle" aria-pressed="true">Nền tối</button><button id="music" class="toggle" aria-pressed="false">Nhạc nền</button><button id="sound" class="toggle" aria-pressed="true">Âm thanh</button><button id="showFinale" class="light">Bảng thứ tự biểu diễn</button><button id="full" class="light">Toàn màn hình</button><button id="reset" class="light danger">Bốc lại từ đầu</button></div>
 <section class="panel now" aria-live="polite"><ol class="steps" id="steps"><li><i>1</i>Bốc thí sinh</li><li><i>2</i>Chọn lá thăm thứ tự</li><li><i>3</i>Chọn lá thăm video</li></ol><div class="info"><div class="cell"><span class="kicker">Thí sinh đang bốc</span><b id="resultName"></b></div><div class="cell"><span class="kicker">Thứ tự dự thi</span><b class="num" id="resultOrder"></b></div><div class="cell grow"><span class="kicker" id="videoLabel">Video dự thi</span><b id="resultVideo"></b></div><div class="redo"><button id="redoVideo" class="light">↺ Bốc lại video</button><button id="redoOrder" class="light">↺ Bốc lại cho thí sinh này</button></div></div><button id="pick" class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span>Bốc ngẫu nhiên thí sinh</span></button></section>
 <section class="panel"><div class="step"><span class="n">01</span><div><h3>Bốc thăm thứ tự dự thi</h3><small>Performance order</small></div></div><div id="orderHint" class="stats"></div><div id="orders" class="tiles"></div><hr><div class="step"><span class="n">02</span><div><h3>Bốc thăm video dự thi</h3><small>Performance video</small></div></div><div id="registered" class="chips"></div><div id="videoHint" class="stats"></div><div id="videos" class="tiles videos"></div></section>
 
-<section class="panel list"><div class="bar" style="margin:0 0 12px"><h3>Danh sách kết quả</h3><button id="showFinale" class="light">Trình chiếu thứ tự biểu diễn</button><button id="export">Xuất Excel (CSV)</button><button id="print" class="light">In kết quả</button></div><div class="scroll"><table><thead><tr><th>Thứ tự</th><th>Họ và tên</th><th>Lượt bốc</th><th>Số video</th><th>Tên video</th><th>Trạng thái</th></tr></thead><tbody id="rows"></tbody></table></div></section><p class="note" id="status"></p><p class="note">Số thứ tự và vị trí các ô video được xáo trộn ngẫu nhiên trước khi mở ô. Người bốc được chọn ngẫu nhiên trong số các thí sinh chưa bốc. Mỗi thí sinh bốc một lần cho mỗi phần, có thể bốc lại khi cần và số lần bốc lại được ghi vào kết quả. Nên dùng một máy, một tab trình duyệt và xuất kết quả thường xuyên.</p><p class="note"><b>Phím tắt:</b> Space, Enter, mũi tên phải hoặc nút Next của bút trình chiếu để bốc ngẫu nhiên thí sinh tiếp theo, hoặc để đóng lá thăm đang mở. Thí sinh tự bấm chọn ô số và ô video.</p></main>
-<div id="finale" hidden><div class="fin"><div class="eyebrow">English Voice Challenge 2026 · The Grand Finale</div><h2>Bốc thăm hoàn tất</h2><p>Thứ tự biểu diễn</p><ol id="lineup"></ol><button id="finClose" class="ghost">Đóng</button></div></div>
+<section class="panel list"><div class="bar" style="margin:0 0 12px"><h3>Danh sách kết quả</h3><button id="export">Xuất Excel (CSV)</button><button id="print" class="light">In kết quả</button></div><div class="scroll"><table><thead><tr><th>Thứ tự</th><th>Họ và tên</th><th>Lượt bốc</th><th>Số video</th><th>Tên video</th><th>Trạng thái</th></tr></thead><tbody id="rows"></tbody></table></div></section><p class="note" id="status"></p><p class="note">Số thứ tự và vị trí các ô video được xáo trộn ngẫu nhiên trước khi mở ô. Người bốc được chọn ngẫu nhiên trong số các thí sinh chưa bốc. Mỗi thí sinh bốc một lần cho mỗi phần, có thể bốc lại khi cần và số lần bốc lại được ghi vào kết quả. Nên dùng một máy, một tab trình duyệt và xuất kết quả thường xuyên.</p><p class="note"><b>Phím tắt:</b> Space, Enter, mũi tên phải hoặc nút Next của bút trình chiếu để bốc ngẫu nhiên thí sinh tiếp theo, hoặc để đóng lá thăm đang mở. Thí sinh tự bấm chọn ô số và ô video.</p></main>
+<div id="finale" hidden><div class="fin"><div class="eyebrow">English Voice Challenge 2026 · The Grand Finale</div><h2 id="finTitle">Bốc thăm hoàn tất</h2><p id="finSub">Thứ tự biểu diễn</p><ol id="lineup"></ol><button id="finClose" class="ghost">Tiếp tục</button></div></div>
 <div id="ballot" hidden><div class="card" id="card" role="dialog" aria-modal="true" aria-live="polite"><div class="rays" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div><div class="curtain" aria-hidden="true"><span id="cTease"></span></div><div class="valance" aria-hidden="true"></div><div id="count" aria-hidden="true"></div><div class="kicker" id="cKick"></div><div class="cname" id="cName"></div><div class="kicker" id="cLabel"></div><div class="big" id="cBig"></div><button id="cClose">Tiếp tục</button></div></div>
 <div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h3 id="mTitle"></h3><p id="mText"></p><input id="mInput" autocomplete="off" hidden><div class="actions"><button class="light" id="mCancel">Hủy</button><button id="mOk"></button></div></div></div>
 <div id="flashfx"></div><canvas id="fx"></canvas>
@@ -296,7 +302,7 @@ function setBusy(v){busy=v;document.body.classList.toggle('busy',v)}
 
 function ask(title,text,okText,word){return new Promise(res=>{
   const m=$('modal'),inp=$('mInput'),ok=$('mOk');
-  $('mTitle').textContent=title;$('mText').textContent=text;ok.textContent=okText;
+  $('mTitle').textContent=title;$('mText').textContent=word?`${text} Gõ ${word} vào ô bên dưới để xác nhận.`:text;ok.textContent=okText;ok.classList.toggle('destructive',!!word);
   inp.hidden=!word;inp.value='';inp.placeholder=word?`Nhập ${word} để xác nhận`:'';ok.disabled=!!word;
   inp.oninput=()=>{ok.disabled=inp.value.trim().toUpperCase()!==word};
   let closed=false;
@@ -387,32 +393,40 @@ async function pickVideo(i){const s=current(),d=draw(s);if(!s||busy||d.orderSlot
   await play('video',{id:s.id,part:'video'},s.videos,s.videos[n-1],picking('videos',i),()=>$('videos').children[i]);
   render();$('videos').children[i].classList.add('reveal');if(roster.every(done))$('cClose').textContent='Xem thứ tự biểu diễn →';finish('video','Video số '+pad(n));
   // the closing screen follows once the last ballot is put away
-  if(roster.every(done))closeCard.then=showFinale}
+  closeCard.then=()=>showFinale(s.id)}
 // Closing screen: the full performance order with fireworks
-function showFinale(){const list=sorted().filter(x=>draw(x).orderSlot!==undefined);if(!list.length)return;
-  $('lineup').replaceChildren(...list.map((x,k)=>{const li=document.createElement('li'),b=document.createElement('b'),n=document.createElement('span'),v=document.createElement('em'),r=record(x);
-    b.textContent=r[0];n.textContent=x.name;v.textContent=r[4]||'Chưa bốc video';li.style.animationDelay=(.4+k*.06)+'s';li.append(b,n,v);return li}));
-  $('finale').hidden=false;
-  if(ROLL){sfx.reveal(true);for(let k=0;k<7;k++)setTimeout(()=>{if(!$('finale').hidden)confetti(90,k===0,innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4))},300+k*700)}}
-function closeFinale(){$('finale').hidden=true}
+// Performance-order board: every slot 01..N, filled as students finish; hl = the student who just finished.
+// Shown after each student's turn, and as the closing screen (with fireworks) once everyone has drawn.
+function showFinale(hl){const all=roster.every(done),drawn=roster.filter(x=>draw(x).orderSlot!==undefined).length;
+  const owner=n=>roster.find(x=>{const d=draw(x);return d.orderSlot!==undefined&&state.order[d.orderSlot]===n});
+  $('finTitle').textContent=all?'Bốc thăm hoàn tất':'Thứ tự biểu diễn';
+  $('finSub').textContent=all?'Thứ tự biểu diễn chính thức · Chúc các thí sinh tỏa sáng!':`Đã bốc ${drawn}/${roster.length} thí sinh`;
+  $('lineup').replaceChildren(...roster.map((_,k)=>{const n=k+1,x=owner(n),li=document.createElement('li'),b=document.createElement('b'),nm=document.createElement('span'),v=document.createElement('em');
+    b.textContent=pad(n);nm.textContent=x?x.name:'—';v.textContent=x?(record(x)[4]||'Chờ bốc video'):'';
+    li.className=!x?'empty':x.id===hl?'new':'';li.style.animationDelay=(.2+k*.03)+'s';li.append(b,nm,v);return li}));
+  $('finClose').textContent=all?'Đóng':'Tiếp tục bốc thăm';$('finale').hidden=false;
+  if(!ROLL)return;
+  if(all){sfx.reveal(true);for(let k=0;k<7;k++)setTimeout(()=>{if(!$('finale').hidden)confetti(90,k===0,innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4))},300+k*700)}
+  else if(hl)sfx.ding()}
+function closeFinale(){if($('finale').hidden)return;$('finale').hidden=true;guide()}
 // Re-hide the numbers behind every tile nobody owns, so a redraw can't target a number already seen
 function reshuffleFreeOrders(){const owned=new Set(Object.values(state.draws).map(d=>d.orderSlot));const free=state.order.map((_,i)=>i).filter(i=>!owned.has(i));const nums=free.map(i=>state.order[i]),p=shuffle(nums.length);free.forEach((slot,k)=>{state.order[slot]=nums[p[k]-1]})}
 function bump(s){state.redo[s.id]=(state.redo[s.id]||0)+1}
 async function redoVideo(){const s=current(),d=draw(s);if(!s||busy||d.videoSlot===undefined)return;
   if(!await ask('Bốc lại video?',`Kết quả video "${s.videos[state.video[s.id][d.videoSlot]-1]}" của ${s.name} sẽ bị hủy. Thứ tự dự thi được giữ nguyên, các ô video được xáo trộn lại.`,'Bốc lại video'))return;
-  delete d.videoSlot;state.video[s.id]=shuffle(s.videos.length);bump(s);save();render()}
+  delete d.videoSlot;state.video[s.id]=shuffle(s.videos.length);bump(s);save();render();guide()}
 async function redoOrder(){const s=current(),d=draw(s);if(!s||busy||d.orderSlot===undefined)return;
   if(!await ask(`Bốc lại cho ${s.name}?`,`Hủy thứ tự dự thi số ${pad(state.order[d.orderSlot])} và video của riêng ${s.name}, để thí sinh này bốc lại cả hai phần. Kết quả của các thí sinh khác giữ nguyên. Các ô số còn trống sẽ được xáo trộn lại.`,'Bốc lại cho thí sinh này'))return;
-  delete state.draws[s.id];reshuffleFreeOrders();state.video[s.id]=shuffle(s.videos.length);bump(s);save();render()}
+  delete state.draws[s.id];reshuffleFreeOrders();state.video[s.id]=shuffle(s.videos.length);bump(s);save();render();guide()}
 async function resetAll(){if(busy)return;
-  if(!await ask('Bốc lại từ đầu cho tất cả?','Toàn bộ kết quả của 29 thí sinh sẽ bị xóa, các ô số và ô video được xáo trộn lại, sau đó bốc ngẫu nhiên lại thí sinh đầu tiên. Nếu cần giữ kết quả hiện tại, hãy bấm Xuất Excel (CSV) trước.','Xóa và bốc lại từ đầu','XOA'))return;
-  state=fresh();save();render();flash()}
+  if(!await ask('Bốc lại từ đầu cho tất cả?',`Toàn bộ kết quả của ${roster.length} thí sinh sẽ bị xóa và các lá thăm được xáo trộn lại. Sau đó bấm "Bốc thí sinh đầu tiên" để bắt đầu. Nếu cần giữ kết quả hiện tại, hãy bấm Xuất Excel (CSV) trước.`,'Xóa và bốc lại từ đầu','XOA'))return;
+  state=fresh();save();closeFinale();render();flash();scrollTo({top:0,behavior:'smooth'});$('status').textContent='Đã xóa toàn bộ kết quả. Bấm "Bốc thí sinh đầu tiên" để bắt đầu lại.'}
 
 // While the name is rolling, render as if nobody is selected so the dropdown, table and hints don't give the student away
 function render(){const s0=current(),s=hiding&&hiding.part==='name'&&s0&&hiding.id===s0.id?null:s0,d=draw(s),all=Object.values(state.draws),complete=roster.filter(done).length,drawn=all.filter(x=>x.orderSlot!==undefined).length,pool=undrawn();
   const opts=roster.map(x=>{let o=document.createElement('option');o.value=x.id;let a=draw(x);o.textContent=x.name+(a.videoSlot!==undefined?'  ✓':a.orderSlot!==undefined?' (đã bốc thứ tự)':'');return o});
   if(!s){const o=document.createElement('option');o.value='';o.textContent='Chưa chọn thí sinh';o.disabled=true;opts.unshift(o)}
-  $('student').replaceChildren(...opts);$('student').value=s?s.id:'';$('progress').textContent=`Hoàn thành ${complete}/${roster.length}`;
+  $('student').replaceChildren(...opts);$('student').value=s?s.id:'';$('progress').textContent=`Hoàn thành ${complete}/${roster.length}`;$('showFinale').disabled=!drawn;
   const pick=$('pick');pick.disabled=!pool.length||(s&&midway(s));pick.lastChild.textContent=!pool.length?'Đã bốc đủ thí sinh':!state.turns.length&&!s?'Bốc thí sinh đầu tiên':'Bốc ngẫu nhiên thí sinh';
   const step=!s?0:d.orderSlot===undefined?1:d.videoSlot===undefined?2:3;[...$('steps').children].forEach((li,j)=>{li.className=j<step?'done':j===step?'active':''});
   pick.title=s&&midway(s)?`${s.name} cần bốc video trước`:!pool.length?'Tất cả thí sinh đã bốc':'';
@@ -448,7 +462,9 @@ $('music').onclick=()=>{sfx.toggleMusic();musicLabel()};musicLabel();
 addEventListener('pointerdown',()=>sfx.wake(),{capture:true});
 const themeLabel=()=>{$('theme').setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark')};
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('au2026_theme',t)}catch(e){}themeLabel()};themeLabel();
-$('showFinale').onclick=showFinale;$('finClose').onclick=closeFinale;
+$('showFinale').onclick=()=>showFinale();$('finClose').onclick=closeFinale;
+$('export').onclick=()=>{const lines=[['Thứ tự dự thi','Họ và tên','Lượt bốc','Số video','Tên video','Trạng thái'],...sorted().map(record)];const csv='﻿'+lines.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Ket_qua_boc_tham_AU_2026.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('redoVideo').onclick=redoVideo;$('redoOrder').onclick=redoOrder;$('reset').onclick=resetAll;
 $('cClose').onclick=closeCard;$('ballot').onclick=e=>{if(e.target===$('ballot'))closeCard()};
 // Space, Enter, → / ↓ / PageDown (the Next button of a presentation clicker): close the open ballot or screen,
 // otherwise pick the next student at random. Contestants open the number and video tiles themselves.
